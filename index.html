@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quick Brokerage Questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, family, plain-spoken; a friendly intake, not a corporate survey
+   IDEA: a "SOLD"-sign red on clean white, like a yard sign and a clipboard
+   PICTURE: the form itself, one calm column; a small house mark by the title
+   COLOUR and TYPE: white, ink, brick-red accent; Outfit titles, Inter body
+   LAYOUT: one column max 680px, big tap targets, sticky send bar at the end */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15110f);--ink:light-dark(#1b1714,#f3ece6);--soft:light-dark(#6b625b,#b5aaa1);
+--line:light-dark(#e7e0da,#3a322d);--card:light-dark(#faf7f5,#1e1916);--red:light-dark(#a8382a,#e97a68);
+--redbg:light-dark(#fbeae6,#3a201b);--on:light-dark(#ffffff,#15110f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:680px;margin:0 auto;padding:clamp(24px,5vw,48px) max(5vw,16px) 120px}
+header{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+header svg{flex:none;width:56px;height:56px}
+h1{font:700 clamp(28px,6vw,40px)/1.05 Outfit,system-ui,sans-serif;margin:0;text-wrap:balance}
+.intro{font-size:17px;margin:16px 0 8px}
+.intro b{color:var(--red)}
+.meta{color:var(--soft);font-size:14px;margin:0 0 28px}
+.q{border-top:1px solid var(--line);padding:28px 0 8px}
+.q h2{font:600 21px/1.25 Outfit,system-ui,sans-serif;margin:0 0 4px}
+.num{color:var(--red);margin-right:6px}
+.help{color:var(--soft);font-size:15px;margin:0 0 14px}
+.guess{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.guess p{margin:0 0 10px;font-size:15px}.guess p span{font-weight:600}
+.yn{display:flex;gap:8px;flex-wrap:wrap}
+.chips{display:flex;flex-direction:column;gap:8px}
+label.opt{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg);font-size:16px}
+label.opt:has(input:checked){border-color:var(--red);background:var(--redbg)}
+label.opt input{width:20px;height:20px;accent-color:var(--red);flex:none;margin:0}
+.pill{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
+.pill[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--on)}
+.field{display:block;margin-top:10px}
+.field span{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+input[type=text],textarea{width:100%;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.pill:focus-visible,button:focus-visible,label.opt:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.hide{display:none}
+.opt-tag{font-size:13px;color:var(--soft);font-weight:500;font-family:Inter,system-ui,sans-serif}
+.send{border-top:1px solid var(--line);margin-top:28px;padding-top:28px}
+.send h2{font:600 24px/1.2 Outfit,system-ui,sans-serif;margin:0 0 8px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.big{min-height:52px;padding:12px 22px;border-radius:12px;border:0;background:var(--red);color:var(--on);font:600 17px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.ghost{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+#status{font-size:15px;color:var(--soft);min-height:1.5em}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.5 Inter,system-ui,sans-serif;max-height:320px;overflow:auto}
+.fine{font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="2" y="2" width="52" height="52" rx="14" fill="var(--redbg)"/><path d="M14 29 28 17l14 12" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 27v12h20V27" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linejoin="round"/><rect x="25" y="31" width="6" height="8" rx="1" fill="var(--red)"/></svg>
+    <h1>A few quick questions about your brokerage</h1>
+  </header>
+  <p class="intro">Hi Sarah! Congrats on the new brokerage. I'd like to come to our meeting prepared, so here are a few questions. <b>Tap whatever fits, and pick as many as you like.</b> "Not sure yet" is a perfectly good answer, and you can skip anything.</p>
+  <p class="meta">About 5 minutes. Where I've made a guess, just tell me if it's right. When you're done, tap <b>Send my answers</b> at the bottom. — Greg</p>
+  <p class="meta hide" id="testbanner"><b>Test mode:</b> answers sent from this link are marked as a test.</p>
+  <form id="f" novalidate></form>
+  <section class="send">
+    <h2>All done? Send it to me</h2>
+    <p>Your answers are locked before they leave your phone, so only I can read them.</p>
+    <div class="btns">
+      <button class="big" type="button" id="send">Send my answers</button>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="fallback" class="hide">
+      <p>Sending didn't work. No problem, use one of these instead:</p>
+      <div class="btns">
+        <a class="big" id="sms" href="#">Text my answers to Greg</a>
+        <button class="big ghost" type="button" id="copy">Copy my answers</button>
+      </div>
+    </div>
+    <details><summary class="fine">See what will be sent</summary><pre id="preview"></pre></details>
+    <p class="fine">Your answers stay on this device until you send them.</p>
+  </section>
+</div>
+<script>
+const PUB = `-----BEGIN PUBLIC KEY-----
+MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAhEAz3I+tnp4yWnXXlakX
+6u6QqWUi4BSOZJFV1F11YS6UbudceFqQUBuo7YFHQ1SD9nWOFXWSKX85Nbid6H2g
+kwqqVbk8yExEQ+XiIiU21O/VXdIKC7dpluDSGNjt385qrt+Dlj8KRlJ7vdZQJG8e
+n1aNll/iOvY5IVc+bRPbr2DekD6U9H60i4aPvF2gGCD7JDsEFPRQoELF8/rVeKZX
+DTTApa+nYXGseL4dQI6EB9Nvno4Yw1lB7dphLsS/lwlAQybPlsZQeDEMl38E7XvN
+2gIlAeK0Wqva8wMXEZf7/zVw+o7vDzhU/7wtKQKuxoKdkZXGORh97ObF7QDAHTOu
+PTDPYUA+Ib/Ef67sOox9FaKYi34FC9h3cPgza93BqvZMlmz20JtvvuvbAMp1SjG+
+M6xmImCu28CzhhgdoH/WVk0sVui9dAAyMx2ItViULu7mvrlghgwSHYF56RwEr27S
+62rf51e8DUWl37ZAXphhpASHDCYojaf5dhs94DKipTYRAgMBAAE=
+-----END PUBLIC KEY-----`;
+const TOPIC = "kbq-a2b676b3f569832ce852d0a76a675b30";
+// Shared by the form page and the Node test. Encrypts a payload for Kiln and posts it to ntfy.sh in chunks.
+async function sealAndSend(payload, pubPem, topic, fetchFn) {
+  const b64 = (buf) => { let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); };
+  const der = Uint8Array.from(atob(pubPem.replace(/-----[^-]+-----|\s/g, '')), c => c.charCodeAt(0));
+  const rsa = await crypto.subtle.importKey('spki', der, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']);
+  let data = new TextEncoder().encode(JSON.stringify(payload)), z = 0;
+  if (typeof CompressionStream !== 'undefined') {
+    try { data = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()); z = 1; } catch (e) { z = 0; }
+  }
+  const aes = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aes, data);
+  const k = await crypto.subtle.encrypt({ name: 'RSA-OAEP' }, rsa, await crypto.subtle.exportKey('raw', aes));
+  const env = JSON.stringify({ v: 1, k: b64(k), iv: b64(iv), ct: b64(ct), z });
+  const size = 3000, n = Math.ceil(env.length / size);
+  const sid = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, '0')).join('');
+  for (let i = 0; i < n; i++) {
+    const r = await fetchFn('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify({ sid, i, n, d: env.slice(i * size, (i + 1) * size) }) });
+    if (!r.ok) throw new Error('relay returned ' + r.status);
+  }
+  return { sid, chunks: n };
+}
+if (typeof module !== 'undefined') module.exports = { sealAndSend };
+
+</script>
+<script>
+{
+const GREG_PHONE = ""; // e.g. "5035551234"; leave empty and she picks Greg as the recipient
+const Q = [
+ {id:"model", t:"How will your brokerage work for agents?",
+  guess:"a small, agent-friendly brokerage, where agents keep their own email so they can move easily",
+  opts:["Agents split each commission with the brokerage","Agents keep their commission and pay a flat monthly or per-deal fee","Mostly online, without a big office","You lead a team of agents","Not decided yet"]},
+ {id:"opening", t:"What do you need working before you open?",
+  help:"A domain is just your web address, like yourbrokerage.com.",
+  guess:"the web address, email and a simple website come first",
+  opts:["Web address (domain)","Professional email","A simple website","Home listings showing on the website","A place to store and sign deal paperwork","A way to keep track of clients","Getting new agents set up","Not sure yet"],
+  extra:[["name","Business name, if you've picked one"]]},
+ {id:"platform", t:"What should the platform help with?",
+  help:"Picture an ordinary week at the brokerage. What should be easier?",
+  opts:["Bringing on new agents","Keeping deals, paperwork and deadlines on track","Following up with buyers and sellers","Marketing and showing listings","Keeping track of commissions and money","Training agents and keeping them in the loop","One place instead of lots of separate apps","Not sure yet"]},
+ {id:"tools", t:"Apps or websites you've used for real estate work",
+  help:"At your current brokerage or anywhere else. Even something like \"too many logins\" helps.",
+  noOpts:true, extra:[["used","Which ones have you used?"],["liked","What did you like?"],["hated","What drove you crazy?"]], area:true},
+ {id:"people", t:"Who's helping you plan this?",
+  guess:"you make the final decisions",
+  opts:["Principal broker","Operations manager","Agents who are good with tech","Financial advisor"],
+  extra:[["talk","Anyone you'd like me to talk to? (name and how they fit in)"]]},
+ {id:"others", t:"Offering the platform to other brokerages someday",
+  one:true, opts:["A main goal from the start","Maybe later, once it works well for us","Just an idea for now"]},
+ {id:"role", t:"How would you like me to help?",
+  opts:["Recommend which apps to use","Set up apps for you","Build something custom","Be a business partner","Not sure yet"]},
+ {id:"budget", t:"Monthly tech budget", tag:"optional",
+  help:"For apps, email, website and so on. Totally fine to skip.",
+  one:true, opts:["I've set an amount","Not yet","I'd like help figuring it out"],
+  extra:[["amount","Amount, if set"]]},
+ {id:"meet", t:"Best way and time to meet",
+  opts:["In person","Phone call","Video call","Weekday mornings","Weekday afternoons","Weekday evenings","Weekends"],
+  extra:[["dates","Any specific days that work?"]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f=document.getElementById("f");
+f.innerHTML=Q.map((q,i)=>`
+<fieldset class="q" style="border:0;border-top:1px solid var(--line);margin:0;padding-left:0;padding-right:0">
+ <h2><span class="num">${i+1}.</span>${esc(q.t)}${q.tag?` <span class="opt-tag">(${q.tag})</span>`:""}</h2>
+ ${q.help?`<p class="help">${esc(q.help)}</p>`:""}
+ ${q.guess?`<div class="guess"><p>My guess: <span>${esc(q.guess)}</span>.</p>
+   <div class="yn"><button type="button" class="pill" data-g="${q.id}" data-v="right" aria-pressed="false">That's right</button>
+   <button type="button" class="pill" data-g="${q.id}" data-v="not quite" aria-pressed="false">Not quite</button></div>
+   <label class="field hide" id="gx-${q.id}"><span>What's different?</span><input type="text" name="${q.id}__gnote"></label></div>`:""}
+ ${q.noOpts?"":`<div class="chips">${q.opts.map((o,j)=>`<label class="opt"><input type="${q.one?"radio":"checkbox"}" name="${q.id}" value="${esc(o)}" id="${q.id}-${j}">${esc(o)}</label>`).join("")}</div>
+ <label class="field"><span>Something else? Write it here</span><input type="text" name="${q.id}__other"></label>`}
+ ${(q.extra||[]).map(([k,l])=>`<label class="field"><span>${esc(l)}</span>${q.area?`<textarea name="${q.id}__${k}"></textarea>`:`<input type="text" name="${q.id}__${k}">`}</label>`).join("")}
+</fieldset>`).join("");
+
+const guesses={};
+f.addEventListener("click",e=>{
+ const b=e.target.closest("[data-g]");if(!b)return;
+ const id=b.dataset.g;guesses[id]=guesses[id]===b.dataset.v?undefined:b.dataset.v;
+ f.querySelectorAll(`[data-g="${id}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===guesses[id])));
+ document.getElementById("gx-"+id).classList.toggle("hide",guesses[id]!=="not quite");
+ update();
+});
+
+function summary(){
+ const fd=new FormData(f);const out=["Brokerage questions — Sarah's answers",""];
+ Q.forEach((q,i)=>{
+  const lines=[];
+  if(q.guess&&guesses[q.id]){let g=`Your guess (${q.guess}): ${guesses[q.id]}`;const n=(fd.get(q.id+"__gnote")||"").trim();if(guesses[q.id]==="not quite"&&n)g+=` — ${n}`;lines.push(g)}
+  const picks=fd.getAll(q.id);if(picks.length)lines.push(picks.join("; "));
+  const o=(fd.get(q.id+"__other")||"").trim();if(o)lines.push("Other: "+o);
+  (q.extra||[]).forEach(([k,l])=>{const v=(fd.get(q.id+"__"+k)||"").trim();if(v)lines.push(l.replace(/\?.*$|,.*$/,"").trim()+": "+v)});
+  out.push(`${i+1}. ${q.t}`);out.push(lines.length?lines.map(x=>"- "+x).join("\n"):"- (skipped)");out.push("");
+ });
+ return out.join("\n").trim();
+}
+const prev=document.getElementById("preview"),sms=document.getElementById("sms"),st=document.getElementById("status");
+function update(){
+ const s=summary();prev.textContent=s;
+ sms.href=`sms:${GREG_PHONE}?&body=${encodeURIComponent(s)}`;
+ save();
+}
+const KEY="sarah-brokerage-form-v1";
+function save(){try{const fd=new FormData(f);const d={g:guesses,v:[...fd.entries()]};localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;
+ Object.assign(guesses,d.g||{});
+ Object.keys(guesses).forEach(id=>{f.querySelectorAll(`[data-g="${id}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===guesses[id])));const gx=document.getElementById("gx-"+id);if(gx)gx.classList.toggle("hide",guesses[id]!=="not quite")});
+ (d.v||[]).forEach(([k,v])=>{const els=f.querySelectorAll(`[name="${CSS.escape(k)}"]`);els.forEach(el=>{if(el.type==="checkbox"||el.type==="radio"){if(el.value===v)el.checked=true}else el.value=v})});
+}catch(e){}}
+f.addEventListener("input",update);f.addEventListener("change",update);
+f.addEventListener("submit",e=>e.preventDefault());
+sms.addEventListener("click",()=>{update();st.textContent="Your messages app should open with your answers. If it didn't, use \"Copy my answers\" instead."});
+document.getElementById("copy").addEventListener("click",async()=>{
+ const s=summary();
+ try{await navigator.clipboard.writeText(s);st.textContent="Copied! Now paste it into a text to Greg."}
+ catch(e){document.querySelector("details").open=true;const r=document.createRange();r.selectNodeContents(prev);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);st.textContent="Your answers are selected below. Copy them and paste them into a text to Greg."}
+});
+const TEST=/[?&]test=1\b/.test(location.search);
+if(TEST)document.getElementById("testbanner").classList.remove("hide");
+function answers(){
+ const fd=new FormData(f),a={};
+ Q.forEach(q=>{const o={};
+  if(q.guess)o.guess={text:q.guess,verdict:guesses[q.id]||null,note:(fd.get(q.id+"__gnote")||"").trim()};
+  if(!q.noOpts){o.picked=fd.getAll(q.id);o.other=(fd.get(q.id+"__other")||"").trim()}
+  (q.extra||[]).forEach(([k])=>{o[k]=(fd.get(q.id+"__"+k)||"").trim()});
+  a[q.id]=o});
+ return a;
+}
+const sendBtn=document.getElementById("send"),fb=document.getElementById("fallback");
+sendBtn.addEventListener("click",async()=>{
+ update();sendBtn.disabled=true;sendBtn.textContent="Sending…";st.textContent="";
+ const payload={v:1,test:TEST,submitted_at:new Date().toISOString(),source:"form",answers:answers(),summary:summary()};
+ try{
+  if(!(window.crypto&&crypto.subtle))throw new Error("no crypto");
+  await sealAndSend(payload,PUB,TOPIC,(u,o)=>fetch(u,o));
+  sendBtn.textContent="Sent";st.textContent="Got it, thanks! I'll look these over before we meet. You can still change an answer and send again.";
+  setTimeout(()=>{sendBtn.disabled=false;sendBtn.textContent="Send again"},3000);
+ }catch(e){
+  sendBtn.disabled=false;sendBtn.textContent="Try sending again";fb.classList.remove("hide");
+  st.textContent="That didn't go through.";
+ }
+});
+load();update();
+}
+</script>
+</body>
+</html>
