@@ -10,14 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, family, plain-spoken; a friendly intake, not a corporate survey
-   IDEA: a "SOLD"-sign red on clean white, like a yard sign and a clipboard
+   IDEA: Sarah's own branding: black with a sunflower accent, on warm cream
    PICTURE: the form itself, one calm column; a small house mark by the title
-   COLOUR and TYPE: white, ink, brick-red accent; Outfit titles, Inter body
-   LAYOUT: one column max 680px, big tap targets, sticky send bar at the end */
+   COLOUR and TYPE: cream, black ink, sunflower #ebb122 fills, dark gold text accents; Outfit titles, Inter body
+   LAYOUT: one column max 680px, big tap targets, send section at the end */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#15110f);--ink:light-dark(#1b1714,#f3ece6);--soft:light-dark(#6b625b,#b5aaa1);
---line:light-dark(#e7e0da,#3a322d);--card:light-dark(#faf7f5,#1e1916);--red:light-dark(#a8382a,#e97a68);
---redbg:light-dark(#fbeae6,#3a201b);--on:light-dark(#ffffff,#15110f)}
+--bg:light-dark(#fbf6ea,#15130e);--ink:light-dark(#111111,#f6efe0);--soft:light-dark(#5f584b,#bdb3a1);
+--line:light-dark(#e9dfc6,#3a3427);--card:light-dark(#fffaee,#201c14);--red:light-dark(#8a5a00,#ebb122);
+--gold:#ebb122;--redbg:light-dark(#fbe7b0,#3a2e10);--on:#111111}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -37,10 +37,10 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Outfit,system-ui,sans-serif;margin:0;text-
 .yn{display:flex;gap:8px;flex-wrap:wrap}
 .chips{display:flex;flex-direction:column;gap:8px}
 label.opt{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg);font-size:16px}
-label.opt:has(input:checked){border-color:var(--red);background:var(--redbg)}
-label.opt input{width:20px;height:20px;accent-color:var(--red);flex:none;margin:0}
+label.opt:has(input:checked){border-color:var(--gold);background:var(--redbg)}
+label.opt input{width:20px;height:20px;accent-color:var(--gold);flex:none;margin:0}
 .pill{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
-.pill[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--on)}
+.pill[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:var(--on)}
 .field{display:block;margin-top:10px}
 .field span{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
 input[type=text],textarea{width:100%;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
@@ -51,7 +51,7 @@ input:focus-visible,textarea:focus-visible,.pill:focus-visible,button:focus-visi
 .send{border-top:1px solid var(--line);margin-top:28px;padding-top:28px}
 .send h2{font:600 24px/1.2 Outfit,system-ui,sans-serif;margin:0 0 8px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-.big{min-height:52px;padding:12px 22px;border-radius:12px;border:0;background:var(--red);color:var(--on);font:600 17px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.big{min-height:52px;padding:12px 22px;border-radius:12px;border:0;background:var(--gold);color:var(--on);font:600 17px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .ghost{background:transparent;color:var(--red);border:1.5px solid var(--red)}
 #status{font-size:15px;color:var(--soft);min-height:1.5em}
 pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.5 Inter,system-ui,sans-serif;max-height:320px;overflow:auto}
@@ -136,6 +136,9 @@ const Q = [
   guess:"the web address, email and a simple website come first",
   opts:["Web address (domain)","Professional email","A simple website","Home listings showing on the website","A place to store and sign deal paperwork","A way to keep track of clients","Getting new agents set up","Not sure yet"],
   extra:[["name","Business name, if you've picked one"]]},
+ {id:"niche", t:"Who the brokerage will serve",
+  guess:"the brokerage will focus on what you do now: veterans, manufactured homes, 55+ communities, and people going through big life changes",
+  noOpts:true, extra:[["also","Anything else the brokerage should be known for?"]]},
  {id:"platform", t:"What should the platform help with?",
   help:"Picture an ordinary week at the brokerage. What should be easier?",
   opts:["Bringing on new agents","Keeping deals, paperwork and deadlines on track","Following up with buyers and sellers","Marketing and showing listings","Keeping track of commissions and money","Training agents and keeping them in the loop","One place instead of lots of separate apps","Not sure yet"]},
